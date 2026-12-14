@@ -7,9 +7,9 @@ tracked-files:
 
 check: tracked-files
 	sh processes/check-modes.sh
-	for test in $$(find processes -name '*-test.sh' | sort); do sh "$$test" || exit 1; done
+	for test in $$(find processes scripts -name '*-test.sh' | sort); do sh "$$test" || exit 1; done
 
 lint:
-	find processes -name '*.sh' | sort | xargs shellcheck --shell=sh
+	find processes scripts -name '*.sh' | sort | xargs shellcheck --shell=sh
 
 .PHONY: check lint
